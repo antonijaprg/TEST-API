@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Luftfahrt-News</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <h1>✈️ Luftfahrt-News</h1>
+      <p class="subtitle">Nachrichten aus der Luftfahrtbranche – gefiltert und nach Datum sortiert</p>
+    </header>
+
+    <section class="filters">
+      <div class="filter-row">
+        <label for="search">Suchbegriff / Bereich</label>
+        <input type="text" id="search" placeholder="z.B. aviation, Boeing, Airbus, Flughafen" value="aviation">
+      </div>
+      <div class="filter-row inline">
+        <div>
+          <label for="from">Von (Datum)</label>
+          <input type="date" id="from">
+        </div>
+        <div>
+          <label for="to">Bis (Datum)</label>
+          <input type="date" id="to">
+        </div>
+        <div>
+          <label for="language">Sprache</label>
+          <select id="language">
+            <option value="de">Deutsch</option>
+            <option value="en">Englisch</option>
+            <option value="fr">Französisch</option>
+            <option value="es">Spanisch</option>
+          </select>
+        </div>
+        <div>
+          <label for="sortBy">Sortierung</label>
+          <select id="sortBy">
+            <option value="publishedAt" selected>Neueste zuerst</option>
+            <option value="relevancy">Relevanz</option>
+            <option value="popularity">Beliebtheit</option>
+          </select>
+        </div>
+      </div>
+      <div class="filter-actions">
+        <button type="button" id="btnSearch" class="btn btn-primary">News laden</button>
+        <span class="status" id="status"></span>
+      </div>
+    </section>
+
+    <main class="content">
+      <div id="error" class="error" role="alert" hidden></div>
+      <ul id="articleList" class="article-list" aria-label="Artikel-Liste"></ul>
+      <div id="loading" class="loading" hidden>Lade Artikel …</div>
+      <div id="empty" class="empty" hidden>Keine Artikel gefunden. Suchbegriff oder Filter anpassen.</div>
+    </main>
+
+    <footer class="footer">
+      <p>Daten von <a href="https://newsapi.org" target="_blank" rel="noopener">NewsAPI.org</a></p>
+    </footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
